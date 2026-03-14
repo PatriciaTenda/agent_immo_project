@@ -5,6 +5,7 @@ from agent.agent_servive import agent_run
 from typing import Any
 from .schemas.agent_schemas import AgentResponse, AgentRequest
 from langchain_core.messages import AIMessage
+from .db.chat_crud import save_chat_message, get_chat_messages_by_session_id, get_history_for_agent
 import sys
 
 # configuration du chemin vers le point d'entrée de l'application
@@ -19,7 +20,7 @@ app = FastAPI()
 def home():
     return { "message": "Bienvenue dans l'API de l'agent immobilier!"}
 
-
+# --- route qui appelle l'agent langchain ----
 @app.post("/agent", response_model = AgentResponse)
 def run_agent_endpoint(payload: AgentRequest)-> AgentResponse:
     """
@@ -41,5 +42,7 @@ def run_agent_endpoint(payload: AgentRequest)-> AgentResponse:
             break
     
     return AgentResponse(response = answer)
+
+
 
 

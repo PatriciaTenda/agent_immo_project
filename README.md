@@ -21,3 +21,35 @@ Le projet consiste à développer une  solution d’intelligence artificielle ba
     pip install -qU langchain-mistralai
     pip install flake8 black   
 ```
+
+## Configuration de docker
+
+### Démarrer PostgreSQL
+```bash
+docker compose up -d # Démarrer le conteneur en arrière-plan
+docker compose ps # Vérifier que le conteneur est en cours d'exécution
+```
+
+### Arrêter PostgreSQL
+```bash
+docker compose down # Arrêter et supprimer les conteneurs, les réseaux et les volumes associés
+```
+
+### Logs de PostgreSQL
+```bash
+docker logs -f immo_postgres # Afficher les logs du conteneur en temps réel
+```
+
+## Configuration de l'API REST avec FastAPI
+```bash  
+fastapi dev main.py # Exécuter le script de l'API REST
+```
+## Configuration de l'agent avec LangChain
+```bash
+python agent_service.py # Exécuter le script de l'agent
+```
+## Configuration de la base de données avec psycopg2
+```bash  
+pip install psycopg2-binary # Installer la bibliothèque pour interagir avec PostgreSQL
+python db_init.py # Exécuter le script de configuration de la base de données
+```
